@@ -25,8 +25,6 @@ A predefined input-based **Personal AI Chatbot/Assistant** developed using **Fla
 - [Screenshots](#-screenshots)
 - [Future Enhancements](#-future-enhancements)
 - [Project Status](#-project-status)
-- [Roadmap](#-roadmap)
-- [Contributing](#-contributing)
 - [Author](#-author)
 - [License](#-license)
 
@@ -259,26 +257,12 @@ Medicine refill reminders
 
 ---
 
-# 🛣 Roadmap
-
-- ✅ Patient Search
-- ✅ Rule-based Chatbot
-- ✅ Appointment History
-- ✅ Medicine Refill
-- ✅ Upcoming Appointments
-- ⏳ AI Integration
-- ⏳ Voice Support
-- ⏳ User Authentication
-- ⏳ Dashboard
-- ⏳ Mobile Responsive Design
-
----
 
 # 🤝 Contributing
 
-Contributions are welcome.
+Contributions are what make the open source community such an amazing place to learn, inspire, and create. Any contributions you make are greatly appreciated.
 
-If you would like to improve this project:
+If you have a suggestion that would make this better, please fork the repo and create a pull request. You can also simply open an issue with the tag "enhancement".
 
 1. Fork the repository.
 2. Create a new branch.
@@ -318,4 +302,13 @@ This project is licensed under the MIT License.
 
 ---
 
-⭐ If you found this project useful, consider giving it a **star** on GitHub.
+## 📞 Contact
+
+**Aleena Prince**
+
+💻 GitHub: https://github.com/aleenaprince09
+
+💼 LinkedIn: https://www.linkedin.com/in/your-linkedin-profile/
+
+Project Repository:
+https://github.com/aleenaprince09/personal-ai-chatbot-assistant
