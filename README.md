@@ -308,7 +308,6 @@ This project is licensed under the MIT License.
 
 💻 GitHub: https://github.com/aleenaprince09
 
-💼 LinkedIn: https://www.linkedin.com/in/your-linkedin-profile/
 
 Project Repository:
 https://github.com/aleenaprince09/personal-ai-chatbot-assistant
