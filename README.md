@@ -1,94 +1,193 @@
 # 🤖 Personal AI Chatbot / Assistant
 
-A predefined input-based Personal AI Chatbot/Assistant developed using **Flask** and **SQLite**. This project demonstrates structured conversation flows without AI integration.
+![Python](https://img.shields.io/badge/Python-3.x-blue)
+![Flask](https://img.shields.io/badge/Flask-Framework-black)
+![SQLite](https://img.shields.io/badge/SQLite-Database-blue)
+![HTML5](https://img.shields.io/badge/HTML5-orange)
+![CSS3](https://img.shields.io/badge/CSS3-blue)
+![License](https://img.shields.io/badge/License-MIT-green)
+![Status](https://img.shields.io/badge/Status-Completed-brightgreen)
+
+A predefined input-based **Personal AI Chatbot/Assistant** developed using **Flask** and **SQLite**. This project demonstrates structured conversation flows for retrieving patient information without AI integration.
 
 ---
 
-## 📌 Project Overview
+# 📑 Table of Contents
 
-This project is a rule-based chatbot that retrieves patient information from a SQLite database using predefined user queries. It is designed to demonstrate structured conversation flows without AI integration.
+- [Project Overview](#-project-overview)
+- [Features](#-features)
+- [Technologies Used](#-technologies-used)
+- [Project Structure](#-project-structure)
+- [Getting Started](#-getting-started)
+- [Installation](#-installation)
+- [How to Run](#-how-to-run)
+- [Sample Chat Queries](#-sample-chat-queries)
+- [Screenshots](#-screenshots)
+- [Future Enhancements](#-future-enhancements)
+- [Project Status](#-project-status)
+- [Roadmap](#-roadmap)
+- [Contributing](#-contributing)
+- [Author](#-author)
+- [License](#-license)
 
 ---
 
-## ✨ Features
+# 📌 Project Overview
+
+This project is a **rule-based chatbot** built using **Flask** and **SQLite**.
+
+Instead of AI-generated responses, the chatbot understands predefined user queries and retrieves patient information stored in the database.
+
+The project was developed to demonstrate structured chatbot conversations, patient record retrieval, and database integration using Python and Flask.
+
+Users can:
 
 - Search patients using Patient ID
-- Rule-based chatbot
-- View appointment history
-- Upcoming appointment reminders
-- Medicine refill reminders
+- View patient details
+- Check appointment history
+- View upcoming appointments
+- Check medicine refill reminders
 - View allergies
-- View patient vitals
-- Display diagnosis information
+- View diagnosis information
+- Display patient vitals
 
 ---
 
-## 🛠 Technologies Used
+# ✨ Features
+
+- 🔍 Search patients using Patient ID
+- 🤖 Rule-based chatbot
+- 📅 Appointment history
+- ⏰ Upcoming appointment reminders
+- 💊 Medicine refill reminders
+- ❤️ Patient vitals
+- ⚠️ Allergy information
+- 🩺 Diagnosis details
+- 💾 SQLite database integration
+- 🌐 Flask web application
+- 🎨 Clean HTML/CSS user interface
+
+---
+
+# 🛠 Technologies Used
 
 - Python
 - Flask
 - SQLite
-- HTML
-- CSS
+- HTML5
+- CSS3
 
 ---
 
-## 📂 Project Structure
+# 📂 Project Structure
 
 ```text
 personal-ai-chatbot-assistant/
 │
 ├── static/
 │   └── style.css
+│
 ├── templates/
 │   ├── index.html
 │   ├── patient.html
 │   ├── date_search.html
 │   ├── upcoming.html
 │   └── refills.html
+│
 ├── screenshots/
 │   ├── home.png
-│   ├── chat.png
 │   ├── patient.png
+│   ├── chat.png
 │   ├── appointments.png
 │   ├── upcoming_appointments.png
 │   └── refills.png
+│
 ├── database.py
 ├── date_filters.py
 ├── hospital.db
 ├── server.py
-├── README.md
 ├── requirements.txt
+├── README.md
 ├── LICENSE
 └── .gitignore
 ```
 
 ---
 
-## 🚀 How to Run
+# 🚀 Getting Started
 
-### 1. Clone the repository
+Clone the repository and install the required dependencies.
+
+---
+
+# 💻 Installation
+
+Clone the repository
 
 ```bash
 git clone https://github.com/aleenaprince09/personal-ai-chatbot-assistant.git
 ```
 
-### 2. Install dependencies
+Move into the project directory
+
+```bash
+cd personal-ai-chatbot-assistant
+```
+
+Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Run the application
+---
+
+# ▶️ How to Run
+
+Run the application
 
 ```bash
 python server.py
 ```
 
-### 4. Open your browser and visit
+Open your browser
 
-```text
+```
 http://127.0.0.1:5000
+```
+
+---
+
+# 💬 Sample Chat Queries
+
+Try asking the chatbot questions like:
+
+```
+Show patient P1001
+```
+
+```
+Show allergies
+```
+
+```
+Show vitals
+```
+
+```
+Show diagnosis
+```
+
+```
+Show appointment history
+```
+
+```
+Upcoming appointments
+```
+
+```
+Medicine refill reminders
 ```
 
 ---
@@ -97,58 +196,126 @@ http://127.0.0.1:5000
 
 ## 🏠 Home Page
 
-![Home Page](screenshots/home.png)
-
----
-
-## 💬 Chat Interface
-
-![Chat Interface](screenshots/chat.png)
+![Home](screenshots/home.png)
 
 ---
 
 ## 👤 Patient Details
 
-![Patient Details](screenshots/patient.png)
+![Patient](screenshots/patient.png)
+
+---
+
+## 💬 Chat Interface
+
+![Chat](screenshots/chat.png)
 
 ---
 
 ## 📅 Appointment History
 
-![Appointment History](screenshots/appointments.png)
+![Appointments](screenshots/appointments.png)
 
 ---
 
 ## ⏰ Upcoming Appointments
 
-![Upcoming Appointments](screenshots/upcoming_appointments.png)
+![Upcoming](screenshots/upcoming_appointments.png)
 
 ---
 
-## 💊 Medicine Refills
+## 💊 Medicine Refill
 
-![Medicine Refills](screenshots/refills.png)
+![Refill](screenshots/refills.png)
 
 ---
 
-## 💡 Future Enhancements
+# 💡 Future Enhancements
 
-- Integrate AI using OpenAI API
-- Voice-based interaction
+- Integrate AI using the OpenAI API
+- Voice-based chatbot
 - Natural language understanding
+- Medical report summarization
+- Appointment booking assistant
 - User authentication
+- Responsive mobile interface
 - Analytics dashboard
+- Multi-language support
 
 ---
 
-## 👩‍💻 Author
+# 📋 Project Status
+
+| Feature | Status |
+|----------|--------|
+| Patient Search | ✅ Completed |
+| Rule-based Chatbot | ✅ Completed |
+| SQLite Integration | ✅ Completed |
+| Appointment History | ✅ Completed |
+| Medicine Refill | ✅ Completed |
+| Upcoming Appointments | ✅ Completed |
+| AI Integration | ⏳ Planned |
+| Voice Support | ⏳ Planned |
+
+---
+
+# 🛣 Roadmap
+
+- ✅ Patient Search
+- ✅ Rule-based Chatbot
+- ✅ Appointment History
+- ✅ Medicine Refill
+- ✅ Upcoming Appointments
+- ⏳ AI Integration
+- ⏳ Voice Support
+- ⏳ User Authentication
+- ⏳ Dashboard
+- ⏳ Mobile Responsive Design
+
+---
+
+# 🤝 Contributing
+
+Contributions are welcome.
+
+If you would like to improve this project:
+
+1. Fork the repository.
+2. Create a new branch.
+
+```
+git checkout -b feature/AmazingFeature
+```
+
+3. Commit your changes.
+
+```
+git commit -m "Add Amazing Feature"
+```
+
+4. Push to your branch.
+
+```
+git push origin feature/AmazingFeature
+```
+
+5. Open a Pull Request.
+
+---
+
+# 👩‍💻 Author
 
 **Aleena Prince**
 
-GitHub: https://github.com/aleenaprince09
+GitHub:
+https://github.com/aleenaprince09
 
 ---
 
-## 📜 License
+# 📜 License
 
 This project is licensed under the MIT License.
+
+---
+
+⭐ If you found this project useful, consider giving it a **star** on GitHub.
