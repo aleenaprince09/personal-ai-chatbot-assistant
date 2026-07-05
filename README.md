@@ -35,7 +35,7 @@ This project is a rule-based chatbot that retrieves patient information from a S
 
 ## 📂 Project Structure
 
-```
+```text
 personal-ai-chatbot-assistant/
 │
 ├── static/
@@ -46,11 +46,19 @@ personal-ai-chatbot-assistant/
 │   ├── date_search.html
 │   ├── upcoming.html
 │   └── refills.html
+├── screenshots/
+│   ├── home.png
+│   ├── chat.png
+│   ├── patient.png
+│   ├── appointments.png
+│   ├── upcoming_appointments.png
+│   └── refills.png
 ├── database.py
 ├── date_filters.py
 ├── hospital.db
 ├── server.py
 ├── README.md
+├── requirements.txt
 ├── LICENSE
 └── .gitignore
 ```
@@ -59,29 +67,67 @@ personal-ai-chatbot-assistant/
 
 ## 🚀 How to Run
 
-1. Clone the repository:
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/aleenaprince09/personal-ai-chatbot-assistant.git
 ```
 
-2. Install Flask:
+### 2. Install dependencies
 
 ```bash
-pip install flask
+pip install -r requirements.txt
 ```
 
-3. Run the application:
+### 3. Run the application
 
 ```bash
 python server.py
 ```
 
-4. Open your browser and visit:
+### 4. Open your browser and visit
 
-```
+```text
 http://127.0.0.1:5000
 ```
+
+---
+
+# 📸 Screenshots
+
+## 🏠 Home Page
+
+![Home Page](screenshots/home.png)
+
+---
+
+## 💬 Chat Interface
+
+![Chat Interface](screenshots/chat.png)
+
+---
+
+## 👤 Patient Details
+
+![Patient Details](screenshots/patient.png)
+
+---
+
+## 📅 Appointment History
+
+![Appointment History](screenshots/appointments.png)
+
+---
+
+## ⏰ Upcoming Appointments
+
+![Upcoming Appointments](screenshots/upcoming_appointments.png)
+
+---
+
+## 💊 Medicine Refills
+
+![Medicine Refills](screenshots/refills.png)
 
 ---
 
