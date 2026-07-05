@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Upcoming Appointments</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="page-wrapper">
+
+        <a href="/" class="back-link">&larr; Back to Patient Search</a>
+
+        <div class="patient-card">
+            <h1>Upcoming Appointments</h1>
+            <p class="patient-meta">Patients with a next appointment in the next 30 days.</p>
+
+            {% if results %}
+                <table>
+                    <tr>
+                        <th>Patient ID</th>
+                        <th>Name</th>
+                        <th>Next Appointment</th>
+                    </tr>
+                    {% for r in results %}
+                    <tr>
+                        <td>{{ r.patient_id }}</td>
+                        <td>{{ r.name }}</td>
+                        <td>{{ r.next_appointment }}</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            {% else %}
+                <p class="muted">No upcoming appointments found.</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

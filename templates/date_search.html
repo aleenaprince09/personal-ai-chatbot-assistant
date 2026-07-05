@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Search Appointments by Date</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="page-wrapper">
+
+        <a href="/" class="back-link">&larr; Back to Patient Search</a>
+
+        <div class="patient-card">
+            <h1>Search Appointments by Date</h1>
+            <p class="patient-meta">Enter a visit date to see which patients came in on that day.</p>
+
+            <form method="POST" class="search-form" style="margin-bottom: 20px;">
+                <input
+                    type="date"
+                    name="visit_date"
+                    value="{{ searched_date or '' }}"
+                    required
+                >
+                <button type="submit">Search</button>
+            </form>
+
+            {% if results is not none %}
+                {% if results %}
+                    <table>
+                        <tr>
+                            <th>Patient ID</th>
+                            <th>Name</th>
+                            <th>Diagnosis</th>
+                            <th>Next Appointment</th>
+                        </tr>
+                        {% for r in results %}
+                        <tr>
+                            <td>{{ r.patient_id }}</td>
+                            <td>{{ r.name }}</td>
+                            <td>{{ r.diagnosis }}</td>
+                            <td>{{ r.next_appointment }}</td>
+                        </tr>
+                        {% endfor %}
+                    </table>
+                {% else %}
+                    <p class="muted">No appointments found on {{ searched_date }}.</p>
+                {% endif %}
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

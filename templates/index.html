@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Doctor AI Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="search-page">
+        <h1>Doctor AI Assistant</h1>
+        <p class="subtitle">Enter a Patient ID to load their medical history</p>
+
+        <form method="POST" action="/search" class="search-form">
+            <input
+                type="text"
+                name="patient_id"
+                placeholder="e.g. P1001"
+                required
+                autofocus
+            >
+            <button type="submit">Search</button>
+        </form>
+
+       {% if error %}
+            <p class="error-msg">{{ error }}</p>
+        {% endif %}
+
+       <p style="margin-top: 20px;">
+            <a href="/date-search" class="back-link">Search appointments by date &rarr;</a>
+        </p>
+        <p style="margin-top: 10px;">
+            <a href="/upcoming" class="back-link">View upcoming appointments &rarr;</a>
+        </p>
+        <p style="margin-top: 10px;">
+            <a href="/refills" class="back-link">View medicine refills due &rarr;</a>
+        </p>
+    </div>
+
+        
+    </div>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ patient.name }} - Patient Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="page-wrapper">
+
+        <a href="/" class="back-link">&larr; New Search</a>
+
+        <div class="patient-card">
+            <h1>{{ patient.name }}</h1>
+            <p class="patient-meta">
+                ID: {{ patient.patient_id }} &middot;
+                Age: {{ patient.age }} &middot;
+                Gender: {{ patient.gender }} &middot;
+                Phone: {{ patient.phone }}
+            </p>
+
+            <div class="info-grid">
+
+                <div class="info-box">
+                    <h3>Allergies</h3>
+                    {% if allergies %}
+                        <ul>
+                            {% for a in allergies %}
+                                <li>{{ a }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p class="muted">No known allergies</p>
+                    {% endif %}
+                </div>
+
+                <div class="info-box">
+                    <h3>Vitals</h3>
+                    {% if vitals %}
+                        <ul>
+                            <li>BP: {{ vitals.blood_pressure }}</li>
+                            <li>Pulse: {{ vitals.pulse }}</li>
+                            <li>Weight: {{ vitals.weight }} kg</li>
+                        </ul>
+                    {% else %}
+                        <p class="muted">No vitals recorded</p>
+                    {% endif %}
+                </div>
+
+                <div class="info-box wide">
+                    <h3>Medications</h3>
+                    {% if medications %}
+                        <table>
+                            <tr>
+                                <th>Medicine</th>
+                                <th>Purchased</th>
+                                <th>Next Purchase</th>
+                            </tr>
+                            {% for m in medications %}
+                            <tr>
+                                <td>{{ m.medicine }}</td>
+                                <td>{{ m.purchase_date }}</td>
+                                <td>{{ m.next_purchase }}</td>
+                            </tr>
+                            {% endfor %}
+                        </table>
+                    {% else %}
+                        <p class="muted">No medication records</p>
+                    {% endif %}
+                </div>
+
+                <div class="info-box wide">
+                    <h3>Appointments</h3>
+                    {% if appointments %}
+                        <table>
+                            <tr>
+                                <th>Visit Date</th>
+                                <th>Diagnosis</th>
+                                <th>Next Appointment</th>
+                            </tr>
+                            {% for ap in appointments %}
+                            <tr>
+                                <td>{{ ap.visit_date }}</td>
+                                <td>{{ ap.diagnosis }}</td>
+                                <td>{{ ap.next_appointment }}</td>
+                            </tr>
+                            {% endfor %}
+                        </table>
+                    {% else %}
+                        <p class="muted">No appointment records</p>
+                    {% endif %}
+                </div>
+
+            </div>
+        </div>
+
+        <div class="chat-box">
+            <h3>Ask about {{ patient.name }}</h3>
+            <div id="chat-window" class="chat-window">
+                <div class="bot-msg">
+                    Hi, I can answer questions about this patient's allergies,
+                    medications, appointments, or vitals. Try asking something.
+                </div>
+            </div>
+            <form id="chat-form" class="chat-form">
+                <input
+                    type="text"
+                    id="question-input"
+                    placeholder="e.g. What allergies does this patient have?"
+                    autocomplete="off"
+                    required
+                >
+                <button type="submit">Send</button>
+            </form>
+        </div>
+
+    </div>
+
+    <script>
+        const patientId = "{{ patient.patient_id }}";
+        const chatForm = document.getElementById("chat-form");
+        const chatWindow = document.getElementById("chat-window");
+        const questionInput = document.getElementById("question-input");
+
+        function addMessage(text, sender) {
+            const div = document.createElement("div");
+            div.className = sender === "doctor" ? "doctor-msg" : "bot-msg";
+            div.innerText = text;
+            chatWindow.appendChild(div);
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+        }
+
+        chatForm.addEventListener("submit", async function (e) {
+            e.preventDefault();
+            const question = questionInput.value.trim();
+            if (!question) return;
+
+            addMessage(question, "doctor");
+            questionInput.value = "";
+
+            try {
+                const response = await fetch("/ask", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        patient_id: patientId,
+                        question: question
+                    })
+                });
+                const data = await response.json();
+                addMessage(data.answer, "bot");
+            } catch (err) {
+                addMessage("Something went wrong. Please try again.", "bot");
+            }
+        });
+    </script>
+</body>
+</html>

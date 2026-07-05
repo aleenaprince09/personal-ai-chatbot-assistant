@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Medicine Refills Due</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="page-wrapper">
+
+        <a href="/" class="back-link">&larr; Back to Patient Search</a>
+
+        <div class="patient-card">
+            <h1>Medicine Refills Due</h1>
+            <p class="patient-meta">Patients whose next medicine purchase is due in the next 30 days.</p>
+
+            {% if results %}
+                <table>
+                    <tr>
+                        <th>Patient ID</th>
+                        <th>Name</th>
+                        <th>Medicine</th>
+                        <th>Next Purchase</th>
+                    </tr>
+                    {% for r in results %}
+                    <tr>
+                        <td>{{ r.patient_id }}</td>
+                        <td>{{ r.name }}</td>
+                        <td>{{ r.medicine }}</td>
+                        <td>{{ r.next_purchase }}</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            {% else %}
+                <p class="muted">No refills due.</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
